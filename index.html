@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phantasm Bound | Personal Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./index.css">
+    <link rel="icon" type="image/x-icon" href="https://picabstract-preview-ftn.weiyun.com/ftn_pic_abs_v3/bc10feaa92221929d45a32b66f91d2bf33a8b9e493b7da670fa42f2dd297e2c4e32701dd21501cd64ae8c1b351f18ac7?pictype=scale&from=30113&version=3.3.3.3&fname=Image_1753176355586.jpg&size=750">
+    <!-- Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#06B6D4',
+                        dark: '#0F172A',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow-glow {
+                text-shadow: 0 0 10px rgba(79, 70, 229, 0.5), 0 0 20px rgba(79, 70, 229, 0.3);
+            }
+            .bg-gradient-custom {
+                background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            }
+            .particle-canvas {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+            }
+            .glow {
+                box-shadow: 0 0 15px rgba(79, 70, 229, 0.5);
+            }
+            .glow-secondary {
+                box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-dark text-light overflow-x-hidden">
+    <!-- 简洁粒子背景Canvas -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full py-4 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white flex items-center">
+                <span class="text-secondary mr-1"><i class="fas fa-cube"></i></span>
+                <span>PhantasmBound</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-secondary transition-colors">Home</a>
+                <a href="#about" class="nav-link text-white hover:text-secondary transition-colors">About</a>
+                <a href="#skills" class="nav-link text-white hover:text-secondary transition-colors">Skills</a>
+                <a href="#projects" class="nav-link text-white hover:text-secondary transition-colors">Projects</a>
+                <a href="#contact" class="nav-link text-white hover:text-secondary transition-colors">Contact</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobileMenuBtn" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-dark/95 backdrop-blur-md absolute w-full">
+            <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-secondary transition-colors py-2">Home</a>
+                <a href="#about" class="text-white hover:text-secondary transition-colors py-2">About</a>
+                <a href="#skills" class="text-white hover:text-secondary transition-colors py-2">Skills</a>
+                <a href="#projects" class="text-white hover:text-secondary transition-colors py-2">Projects</a>
+                <a href="#contact" class="text-white hover:text-secondary transition-colors py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 英雄区域 -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="container mx-auto px-6 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-extrabold mb-6 leading-tight text-shadow-glow">
+                I'm <span class="text-secondary">PhantasmBound</span>
+            </h1>
+            <p class="text-[clamp(1.2rem,4vw,1.8rem)] mb-10 text-gray-300 max-w-3xl mx-auto">
+                Frontend Developer engineer
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#projects" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full transition-all transform hover:scale-105 glow">
+                    View My Work
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-secondary hover:bg-secondary/10 text-white hover:text-secondary font-medium py-3 px-8 rounded-full transition-all glow-secondary">
+                    Get In Touch
+                </a>
+            </div>
+            
+            <!-- 社交链接 -->
+            <div class="mt-16 flex justify-center space-x-6">
+                <a href="#" class="text-white hover:text-secondary text-2xl transition-all transform hover:scale-110">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="text-white hover:text-secondary text-2xl transition-all transform hover:scale-110">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="text-white hover:text-secondary text-2xl transition-all transform hover:scale-110">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="text-white hover:text-secondary text-2xl transition-all transform hover:scale-110">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            
+            <!-- 滚动指示器 -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#about" class="text-white/70 hover:text-secondary text-2xl transition-colors">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 关于我区域 -->
+    <section id="about" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">About Me</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-full h-full bg-secondary/20 rounded-full"></div>
+                    <img src="https://picabstract-preview-ftn.weiyun.com/ftn_pic_abs_v3/bc10feaa92221929d45a32b66f91d2bf33a8b9e493b7da670fa42f2dd297e2c4e32701dd21501cd64ae8c1b351f18ac7?pictype=scale&from=30113&version=3.3.3.3&fname=Image_1753176355586.jpg&size=750" alt="John Doe portrait" class="w-full h-auto rounded-full relative z-10 shadow-xl object-cover aspect-square">
+                    <div class="absolute -bottom-6 -right-6 bg-dark p-4 rounded-lg shadow-lg z-20 border border-secondary/30 glow-secondary">
+                        <p class="text-3xl font-bold text-secondary">5+</p>
+                        <p class="text-gray-400">Years Experience</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4">Hello! I'm PhantasmBound</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        I'm a passionate frontend developer based in San Francisco. 
+                        I create beautiful, functional websites and applications that provide exceptional user experiences.
+                    </p>
+                    <p class="text-gray-300 mb-8 leading-relaxed">
+                        With over 5 years of experience in the industry, I've worked with clients from various sectors,
+                        helping them achieve their digital goals through innovative design and seamless functionality.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="text-gray-400">Name:</p>
+                            <p class="font-medium">Phantasm Bound</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400">Email:</p>
+                            <p class="font-medium">1990939838@qq.com</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400">Location:</p>
+                            <p class="font-medium">Dongguan,CN</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400">Status:</p>
+                            <p class="font-medium">Student</p>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full transition-all transform hover:scale-105 glow">
+                        Let's Talk <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 技能区域 -->
+    <section id="skills" class="py-24 bg-gradient-custom relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">My Skills</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+                <p class="text-gray-400 mt-6 max-w-2xl mx-auto">
+                    I've worked with a variety of technologies and tools throughout my career.
+                    Here are some of my key skills and expertise.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 技能卡片1 -->
+                <div class="bg-dark/50 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Frontend Development</h3>
+                    <p class="text-gray-400 mb-6">
+                        Creating responsive, interactive, and accessible web interfaces with modern JavaScript frameworks.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">HTML5</span>
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">CSS3</span>
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">JavaScript</span>
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">Python</span>
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">Vue</span>
+                    </div>
+                </div>
+                
+                <!-- 技能卡片2 -->
+                <div class="bg-dark/50 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-secondary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Python</h3>
+                    <p class="text-gray-400 mb-6">
+                        Designing intuitive user interfaces and seamless experiences that solve real user problems.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary/20 text-secondary text-sm py-1 px-3 rounded-full">Time</span>
+                        <span class="bg-secondary/20 text-secondary text-sm py-1 px-3 rounded-full">Qt6</span>
+                        <span class="bg-secondary/20 text-secondary text-sm py-1 px-3 rounded-full">Json</span>
+                        <span class="bg-secondary/20 text-secondary text-sm py-1 px-3 rounded-full">API</span>
+                        <span class="bg-secondary/20 text-secondary text-sm py-1 px-3 rounded-full">Mysql</span>
+                    </div>
+                </div>
+                
+                <!-- 技能卡片3 -->
+                <div class="bg-dark/50 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Development Tools</h3>
+                    <p class="text-gray-400 mb-6">
+                        Proficient with modern development tools and workflows to streamline the development process.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">Git</span>
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">Webpack</span>
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">Docker</span>
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">CI/CD</span>
+                        <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">VS Code</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 技能进度 -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-semibold mb-10 text-center">Technical Proficiency</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- 技能进度1 -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">JavaScript / TypeScript</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-2.5 rounded-full" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能进度2 -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Vue</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-2.5 rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能进度3 -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">HTML & CSS</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-2.5 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能进度4 -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">FastAPI</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-2.5 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能进度5 -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Node.js</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-2.5 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能进度6 -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Database Management</span>
+                            <span>72%</span>
+                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-2.5 rounded-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 项目区域 -->
+    <section id="projects" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">Featured Video</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+                <p class="text-gray-400 mt-6 max-w-2xl mx-auto">
+                    Check out my most popular video showcasing the latest AI development environment.
+                </p>
+            </div>
+            
+            <!-- Video Player -->
+            <div class="flex justify-center">
+                <div class="w-full max-w-4xl bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 overflow-hidden card-hover">
+                    <video controls class="w-full aspect-video object-cover">
+                        <source src="/个人空间/video/中国首个AI原生集成开发环境AI IDE.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">中国首个AI原生集成开发环境（AI IDE）Trae 国内版正式上线</h3>
+                        <p class="text-gray-300 mb-4">配置Doubao-1.5-pro，并支持切换满血版DeepSeek R1、V3模型，让编程速度起飞。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">#Trae</span>
+                            <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">#deepseek</span>
+                            <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">#AI编程</span>
+                            <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">#人工智能</span>
+                            <span class="bg-primary/20 text-primary text-sm py-1 px-3 rounded-full">#大模型</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+            </div>
+            
+            <!-- <div class="text-center mt-12">
+                <a href="#" class="inline-block border-2 border-secondary text-secondary hover:bg-secondary/10 font-medium py-3 px-8 rounded-full transition-all glow-secondary">
+                    View All Projects <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div> -->
+        </div>
+    </section>
+    
+    <!-- 客户评论区域 -->
+    <section id="testimonials" class="py-24 bg-gradient-custom relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">Client Testimonials</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+                <p class="text-gray-400 mt-6 max-w-2xl mx-auto">
+                    What my clients say about working with me. Their feedback drives my commitment to excellence.
+                </p>
+            </div>
+
+            <!-- 评论滚动区域 -->
+            <div class="space-y-12">
+                <!-- 第一排：向左滚动 -->
+                <div class="relative overflow-hidden testimonial-scroll-container">
+                    <div class="testimonial-track flex animate-scroll-left">
+                        <!-- 评论1 -->
+                        <div class="testimonial-item min-w-[300px] md:min-w-[400px] p-6 bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 mr-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/64/100/100" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold">Sarah Johnson</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300">"Working with this designer was a game-changer for our project. The attention to detail and creative solutions exceeded our expectations."</p>
+                        </div>
+
+                        <!-- 评论2 -->
+                        <div class="testimonial-item min-w-[300px] md:min-w-[400px] p-6 bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 mr-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/65/100/100" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold">Michael Chen</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300">"The design work delivered was not only visually stunning but also highly functional. Our users have given rave reviews about the new interface."</p>
+                        </div>
+
+                        <!-- 评论3 -->
+                        <div class="testimonial-item min-w-[300px] md:min-w-[400px] p-6 bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 mr-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/91/100/100" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold">Jessica Williams</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300">"Exceptional communication and a true understanding of our brand vision. The final product perfectly captured what we were looking for."</p>
+                        </div>
+
+                        <!-- 重复评论用于无缝滚动 -->
+                        <div class="testimonial-item min-w-[300px] md:min-w-[400px] p-6 bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 mr-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/64/100/100" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold">Sarah Johnson</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300">"Working with this designer was a game-changer for our project. The attention to detail and creative solutions exceeded our expectations."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二排：向右滚动 -->
+                <div class="relative overflow-hidden testimonial-scroll-container">
+                    <div class="testimonial-track flex animate-scroll-right">
+                        <!-- 评论4 -->
+                        <div class="testimonial-item min-w-[300px] md:min-w-[400px] p-6 bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 mr-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/22/100/100" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold">Robert Martinez</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300">"The turnaround time was impressive, especially considering the quality of work. Highly recommend for anyone looking for professional design services."</p>
+                        </div>
+
+                        <!-- 评论5 -->
+                        <div class="testimonial-item min-w-[300px] md:min-w-[400px] p-6 bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 mr-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/29/100/100" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold">Emily Rodriguez</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300">"Not only did they create a beautiful design, but they also provided valuable insights that improved our overall user experience."</p>
+                        </div>
+
+                        <!-- 评论6 -->
+                        <div class="testimonial-item min-w-[300px] md:min-w-[400px] p-6 bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 mr-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/45/100/100" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold">David Wilson</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300">"Working with this team was a seamless experience from start to finish. They truly care about delivering results that make their clients happy."</p>
+                        </div>
+
+                        <!-- 重复评论用于无缝滚动 -->
+                        <div class="testimonial-item min-w-[300px] md:min-w-[400px] p-6 bg-dark/50 backdrop-blur-sm rounded-xl shadow-lg border border-white/10 mr-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/22/100/100" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold">Robert Martinez</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300">"The turnaround time was impressive, especially considering the quality of work. Highly recommend for anyone looking for professional design services."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我区域 -->
+    <section id="contact" class="py-24 bg-gradient-custom relative overflow-hidden">
+        <!-- 背景装饰 -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20">
+            <div class="absolute -top-40 -left-40 w-80 h-80 bg-primary rounded-full blur-3xl"></div>
+            <div class="absolute top-1/3 -right-40 w-80 h-80 bg-secondary rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">Get In Touch</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+                <p class="text-gray-400 mt-6 max-w-2xl mx-auto">
+                    Interested in working together? Fill out the form below with some info about your project,
+                    and I'll get back to you as soon as I can.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="bg-dark/50 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-white/10 h-full transform transition-all hover:translate-y-[-5px]">
+                        <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start group">
+                                <div class="w-12 h-12 bg-primary/20 group-hover:bg-secondary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0 transition-all">
+                                    <i class="fas fa-map-marker text-primary group-hover:text-secondary text-xl transition-all"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Location</h4>
+                                    <p class="text-gray-400">GuangDong Dongguan,CN</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start group">
+                                <div class="w-12 h-12 bg-primary/20 group-hover:bg-secondary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0 transition-all">
+                                    <i class="fas fa-envelope text-primary group-hover:text-secondary text-xl transition-all"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Email</h4>
+                                    <p class="text-gray-400">1990939838@qq.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start group">
+                                <div class="w-12 h-12 bg-primary/20 group-hover:bg-secondary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0 transition-all">
+                                    <i class="fas fa-phone text-primary group-hover:text-secondary text-xl transition-all"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Phone</h4>
+                                    <p class="text-gray-400">secrecy</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="font-medium mb-4">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-white/10 hover:bg-secondary/20 hover:text-secondary rounded-full flex items-center justify-center transition-all transform hover:scale-110">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-white/10 hover:bg-secondary/20 hover:text-secondary rounded-full flex items-center justify-center transition-all transform hover:scale-110">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-white/10 hover:bg-secondary/20 hover:text-secondary rounded-full flex items-center justify-center transition-all transform hover:scale-110">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-white/10 hover:bg-secondary/20 hover:text-secondary rounded-full flex items-center justify-center transition-all transform hover:scale-110">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10 p-6 bg-primary/10 rounded-lg border border-primary/20 hover:border-secondary/40 hover:bg-secondary/5 transition-all">
+                            <p class="text-gray-300 mb-4">As we all know, GitHub is one of the world's best code hosting platforms!</p>
+                            <a target="_blank" href="https://github.com/" class="text-primary hover:text-secondary font-medium transition-colors inline-flex items-center">
+                                Go to the website. <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2">
+                    <form id="contactForm" class="bg-dark/50 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-white/10 transform transition-all hover:translate-y-[-5px]">
+                        <h3 class="text-2xl font-semibold mb-6">Send Me a Message</h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-gray-300 mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full bg-white/10 border border-white/20 focus:border-secondary rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="John Smith">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-gray-300 mb-2">Your Email</label>
+                                <input type="email" id="email" class="w-full bg-white/10 border border-white/20 focus:border-secondary rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="john@example.com">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-gray-300 mb-2">Subject</label>
+                                <input type="text" id="subject" class="w-full bg-white/10 border border-white/20 focus:border-secondary rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="Project Inquiry">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-300 mb-2">Your Message</label>
+                                <textarea id="message" rows="5" class="w-full bg-white/10 border border-white/20 focus:border-secondary rounded-lg px-4 py-3 text-white focus:outline-none transition-all" placeholder="Tell me about your project..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary/50 text-white font-medium py-3 px-6 rounded-lg transition-all cursor-not-allowed" disabled>
+                                <i class="fas fa-info-circle mr-2"></i> 功能开发中
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer class="py-12 bg-dark border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold text-white flex items-center justify-center md:justify-start">
+                        <span class="text-secondary mr-1"><i class="fas fa-cube"></i></span>
+                        <span>PhantasmBound</span>
+                    </a>
+                    <p class="text-gray-400 mt-2 text-center md:text-left">
+                        Creating beautiful digital experiences.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8">
+                    <a href="#home" class="text-gray-400 hover:text-secondary transition-colors">Home</a>
+                    <a href="#about" class="text-gray-400 hover:text-secondary transition-colors">About</a>
+                    <a href="#skills" class="text-gray-400 hover:text-secondary transition-colors">Skills</a>
+                    <a href="#projects" class="text-gray-400 hover:text-secondary transition-colors">Projects</a>
+                    <a href="#contact" class="text-gray-400 hover:text-secondary transition-colors">Contact</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm text-center md:text-left">
+                    &copy; 2025 Phantasm Bound. All rights reserved.
+                </p>
+                
+                <div class="mt-4 md:mt-0">
+                    <p class="text-gray-500 text-sm">
+                        Designed & Built with <i class="fas fa-arrow-right text-secondary"></i>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-secondary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform transition-all scale-0 z-50 glow hover:glow-secondary">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            } else {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+            }
+        });
+        
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/90', 'backdrop-blur-md', 'shadow-lg', 'py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('bg-dark/90', 'backdrop-blur-md', 'shadow-lg', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+        
+        // 返回顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('scale-0');
+                backToTopBtn.classList.add('scale-100');
+            } else {
+                backToTopBtn.classList.remove('scale-100');
+                backToTopBtn.classList.add('scale-0');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 导航链接平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 关闭移动端菜单
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 项目筛选
+        const filterButtons = document.querySelectorAll('.project-filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 更新活动按钮样式
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-primary', 'glow');
+                    btn.classList.add('bg-white/10', 'hover:bg-primary/20');
+                });
+                
+                button.classList.add('active', 'bg-primary', 'glow');
+                button.classList.remove('bg-white/10', 'hover:bg-primary/20');
+                
+                const filter = button.textContent.trim().toLowerCase().replace(' ', '-');
+                
+                // 筛选项目
+                projectCards.forEach(card => {
+                    if (filter === 'all-projects' || card.getAttribute('data-category') === filter.split('-')[0]) {
+                        card.style.display = 'block';
+                        // 添加淡入动画
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // 联系表单处理
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 模拟表单提交
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+            
+            setTimeout(() => {
+                // 重置表单
+                contactForm.reset();
+                
+                // 显示成功消息
+                submitButton.innerHTML = '<i class="fas fa-check mr-2"></i> Sent Successfully!';
+                submitButton.classList.remove('bg-primary', 'glow');
+                submitButton.classList.add('bg-secondary', 'hover:bg-secondary', 'glow-secondary');
+                
+                // 延迟后重置按钮
+                setTimeout(() => {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalText;
+                    submitButton.classList.remove('bg-secondary', 'hover:bg-secondary', 'glow-secondary');
+                    submitButton.classList.add('bg-primary', 'glow', 'hover:bg-secondary', 'hover:glow-secondary');
+                }, 3000);
+            }, 1500);
+        });
+        
+        // 简洁优雅的粒子动画效果
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 设置Canvas尺寸为窗口尺寸
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        
+        // 粒子类 - 简洁优雅的设计
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5; // 较小的粒子尺寸
+                this.speed = Math.random() * 0.6 + 0.2; // 较慢的速度
+                this.angle = Math.random() * Math.PI * 2; // 随机方向
+                this.color = this.getRandomColor();
+                this.alpha = Math.random() * 0.5 + 0.3; // 适中的透明度
+                this.rotation = Math.random() * Math.PI * 2; // 旋转角度
+                this.rotationSpeed = Math.random() * 0.01 - 0.005; // 旋转速度
+            }
+            
+            // 更简洁的配色方案
+            getRandomColor() {
+                const colors = [
+                    'rgba(79, 70, 229, alpha)',   // 主色调：深紫色
+                    'rgba(6, 182, 212, alpha)'    // 辅助色：青色
+                ];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            update() {
+                // 沿角度移动
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed;
+                
+                // 缓慢旋转
+                this.rotation += this.rotationSpeed;
+                
+                // 边界检查 - 从边界平滑过渡
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+                
+                // 轻微的方向变化，使运动更自然
+                if (Math.random() < 0.01) {
+                    this.angle += (Math.random() - 0.5) * 0.4;
+                }
+            }
+            
+            draw() {
+                // 绘制简洁的粒子
+                ctx.fillStyle = this.color.replace('alpha', this.alpha);
+                ctx.beginPath();
+                
+                // 可以是圆形或简单多边形
+                if (Math.random() > 0.7) {
+                    // 绘制小多边形增加一点变化
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    ctx.moveTo(0, -this.size);
+                    ctx.lineTo(this.size * 0.866, this.size * 0.5);
+                    ctx.lineTo(-this.size * 0.866, this.size * 0.5);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                } else {
+                    // 大部分使用圆形
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+        
+        // 粒子连接类 - 更简洁的线条效果
+        class Connection {
+            constructor(particleA, particleB) {
+                this.particleA = particleA;
+                this.particleB = particleB;
+                this.maxDistance = 100; // 最大连接距离
+                this.color = this.getColor();
+            }
+            
+            getColor() {
+                // 使用两个粒子中任意一个的颜色
+                return Math.random() > 0.5 ? this.particleA.color : this.particleB.color;
+            }
+            
+            draw() {
+                const dx = this.particleA.x - this.particleB.x;
+                const dy = this.particleA.y - this.particleB.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                // 只在近距离绘制连接线
+                if (distance < this.maxDistance) {
+                    // 距离越远，线条越淡
+                    const opacity = 0.2 - (distance / this.maxDistance) * 0.2;
+                    ctx.strokeStyle = this.color.replace('alpha', opacity);
+                    ctx.lineWidth = 0.3;
+                    ctx.beginPath();
+                    ctx.moveTo(this.particleA.x, this.particleA.y);
+                    ctx.lineTo(this.particleB.x, this.particleB.y);
+                    ctx.stroke();
+                }
+            }
+        }
+        
+        // 粒子和连接数组
+        let particles = [];
+        let connections = [];
+        
+        // 初始化粒子
+        const init = () => {
+            particles = [];
+            connections = [];
+            
+            // 减少粒子数量，使效果更简洁
+            const particleCount = Math.floor((canvas.width * canvas.height) / 40000);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            
+            // 创建连接
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    connections.push(new Connection(particles[a], particles[b]));
+                }
+            }
+        };
+        
+        // 鼠标交互 - 更柔和的效果
+        let mouse = {
+            x: null,
+            y: null,
+            radius: 150,
+            influence: 0.03 // 影响力度，较小的值使交互更柔和
+        };
+        
+        // 鼠标移动检测
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+        
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+        
+        // 鼠标与粒子交互
+        const interactWithMouse = () => {
+            if (!mouse.x || !mouse.y) return;
+            
+            particles.forEach(particle => {
+                const dx = mouse.x - particle.x;
+                const dy = mouse.y - particle.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < mouse.radius) {
+                    // 计算排斥力 - 更柔和的效果
+                    const force = (1 - distance / mouse.radius) * mouse.influence;
+                    const angle = Math.atan2(dy, dx) + Math.PI; // 相反方向
+                    
+                    // 粒子被鼠标轻微排斥
+                    particle.x += Math.cos(angle) * force;
+                    particle.y += Math.sin(angle) * force;
+                    
+                    // 鼠标附近的粒子稍微变大
+                    if (distance < mouse.radius * 0.5) {
+                        particle.size = Math.min(particle.size + 0.01, 3);
+                    }
+                } else if (particle.size > 0.5) {
+                    // 远离鼠标后恢复大小
+                    particle.size = Math.max(particle.size - 0.005, particle.size * 0.995);
+                }
+            });
+        };
+        
+        // 动画循环
+        const animate = () => {
+            // 更淡的背景覆盖，使轨迹更柔和
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 更新和绘制所有粒子
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            // 绘制所有连接
+            connections.forEach(connection => {
+                connection.draw();
+            });
+            
+            // 处理鼠标交互
+            interactWithMouse();
+            
+            requestAnimationFrame(animate);
+        };
+        
+        // 初始化并开始动画
+        init();
+        animate();
+        
+        // 窗口大小改变时重新初始化
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            init();
+        });
+    </script>
+</body>
+</html>
+
+<style>
+    .testimonial-scroll-container {
+        overflow: hidden;
+    }
+    
+    .testimonial-track {
+        will-change: transform;
+        transition: transform 0.3s ease-out;
+    }
+    
+    .animate-scroll-left {
+        animation: scrollLeft 30s linear infinite;
+    }
+    
+    .animate-scroll-right {
+        animation: scrollRight 30s linear infinite;
+    }
+    
+    /* 鼠标悬停暂停动画 */
+    .testimonial-scroll-container:hover .animate-scroll-left,
+    .testimonial-scroll-container:hover .animate-scroll-right {
+        animation-play-state: paused;
+    }
+</style>

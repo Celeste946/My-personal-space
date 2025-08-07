@@ -1,0 +1,43 @@
+/* 评论滚动动画 */
+@keyframes scrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes scrollRight {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.animate-scroll-left {
+    animation: scrollLeft 30s linear infinite;
+}
+
+.animate-scroll-right {
+    animation: scrollRight 30s linear infinite;
+}
+
+.testimonial-scroll-container {
+    overflow: hidden;
+    position: relative;
+    padding: 20px 0;
+}
+
+.testimonial-track {
+    display: flex;
+    width: 200%; /* 确保轨道宽度是内容的两倍以实现无缝滚动 */
+}
+
+/* 鼠标悬停暂停动画 */
+.testimonial-scroll-container:hover .animate-scroll-left,
+.testimonial-scroll-container:hover .animate-scroll-right {
+    animation-play-state: paused;
+}
